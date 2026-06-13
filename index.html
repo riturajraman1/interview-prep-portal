@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prepwise — Interview Preparation Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="A focused interview preparation workspace for DSA, Java, SQL, and system design.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <a class="brand" href="#" aria-label="Prepwise home">
+          <span class="brand-mark">P</span>
+          <span class="brand-copy"><strong>Prepwise</strong><small>Interview OS</small></span>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close navigation">×</button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+        <button class="nav-item" data-view="problems"><span class="nav-icon">◇</span><span>All problems</span></button>
+        <button class="nav-item" data-view="bookmarks"><span class="nav-icon">☆</span><span>Bookmarks</span></button>
+      </nav>
+
+      <div class="topics-heading"><span>Topics</span><span id="topicCount">16</span></div>
+      <nav class="topic-nav" id="topicNav" aria-label="Problem topics"></nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-card">
+          <div class="streak-icon">↗</div>
+          <div><strong>Keep the streak</strong><small><span id="completedSidebar">0</span> problems mastered</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search problems, patterns, topics..." autocomplete="off">
+          <kbd>/</kbd>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+          <div class="avatar">RR</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Your preparation workspace</p>
+            <h1>Good morning, Rituraj.</h1>
+            <p class="hero-copy">Build interview confidence one focused problem at a time.</p>
+          </div>
+          <div class="date-chip" id="dateChip"></div>
+        </section>
+
+        <section class="stats-grid" aria-label="Preparation statistics">
+          <article class="stat-card primary-stat">
+            <div class="stat-top"><span>Overall progress</span><span class="stat-icon">↗</span></div>
+            <div class="stat-value"><strong id="progressPercent">0%</strong><span><b id="completedCount">0</b> of <b id="totalCount">16</b> complete</span></div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Current streak</span><span class="stat-icon warm">ϟ</span></div>
+            <div class="stat-value"><strong id="streakCount">0</strong><span>days in a row</span></div>
+            <div class="mini-note">Practice today to grow your streak</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Revision queue</span><span class="stat-icon violet">↻</span></div>
+            <div class="stat-value"><strong id="revisionCount">0</strong><span>saved notes</span></div>
+            <div class="mini-note">Keep your key insights close</div>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="section-heading">
+            <div><p class="eyebrow">Study plan</p><h2 id="sectionTitle">All topics</h2></div>
+            <div class="filter-group" id="filterGroup">
+              <button class="filter active" data-filter="all">All</button>
+              <button class="filter" data-filter="incomplete">To do</button>
+              <button class="filter" data-filter="complete">Done</button>
+            </div>
+          </div>
+          <div class="problem-grid" id="problemGrid"></div>
+          <div class="empty-state hidden" id="emptyState"><strong>No problems found</strong><span>Try a different topic or search term.</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="problem-dialog" id="problemDialog">
+    <div class="dialog-shell">
+      <div class="dialog-topbar">
+        <button class="icon-btn" id="dialogClose" aria-label="Close problem">←</button>
+        <div class="dialog-title"><span id="dialogTopic"></span><strong id="dialogTitle"></strong></div>
+        <div class="dialog-actions">
+          <button class="secondary-btn" id="bookmarkBtn">☆ <span>Save</span></button>
+          <button class="complete-btn" id="completeBtn">Mark complete</button>
+        </div>
+      </div>
+      <div class="dialog-content">
+        <article class="problem-detail">
+          <div class="detail-meta" id="detailMeta"></div>
+          <section><p class="eyebrow">Problem statement</p><h2>Understand the challenge</h2><p id="problemStatement"></p></section>
+          <section><p class="eyebrow">Approach</p><h2 id="problemPattern"></h2><div class="complexity-row" id="complexityRow"></div></section>
+          <section><div class="code-heading"><div><p class="eyebrow">Java solution</p><h2>Reference implementation</h2></div><button class="secondary-btn" id="copyBtn">Copy code</button></div><pre><code id="solutionCode"></code></pre></section>
+          <section><p class="eyebrow">Interview traps</p><h2>What to watch for</h2><ul class="trap-list" id="trapList"></ul></section>
+        </article>
+        <aside class="notes-panel">
+          <p class="eyebrow">Revision note</p>
+          <h3>Make it stick</h3>
+          <p class="revision-prompt" id="revisionPrompt"></p>
+          <label for="notesInput">Your notes</label>
+          <textarea id="notesInput" placeholder="Write the insight you want to remember..."></textarea>
+          <div class="save-status" id="saveStatus">Saved automatically</div>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
