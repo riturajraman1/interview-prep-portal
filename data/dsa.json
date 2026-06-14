@@ -7,6 +7,7 @@
     "time": "15 min",
     "statement": "Given an integer array nums and a target, return the indices of the two numbers whose sum equals target. You may assume exactly one valid answer exists and cannot use the same element twice.",
     "pattern": "One-pass complement lookup",
+    "parentPattern": "Hash map",
     "complexity": { "time": "O(n)", "space": "O(n)" },
     "solution": "public int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        int need = target - nums[i];\n        if (seen.containsKey(need)) {\n            return new int[] { seen.get(need), i };\n        }\n        seen.put(nums[i], i);\n    }\n    throw new IllegalArgumentException(\"No solution\");\n}",
     "traps": ["Inserting before checking can reuse the same index.", "Sorting loses original indices unless you preserve them.", "Clarify whether duplicate values are allowed."],
@@ -14,12 +15,13 @@
   },
   {
     "id": "longest-substring",
-    "topic": "Sliding Window",
+    "topic": "Strings",
     "title": "Longest Substring Without Repeating Characters",
     "difficulty": "Medium",
     "time": "25 min",
     "statement": "Given a string s, find the length of the longest substring containing no repeated characters.",
     "pattern": "Variable-size sliding window",
+    "parentPattern": "Sliding window",
     "complexity": { "time": "O(n)", "space": "O(k)" },
     "solution": "public int lengthOfLongestSubstring(String s) {\n    Map<Character, Integer> last = new HashMap<>();\n    int left = 0, best = 0;\n    for (int right = 0; right < s.length(); right++) {\n        char c = s.charAt(right);\n        if (last.containsKey(c)) {\n            left = Math.max(left, last.get(c) + 1);\n        }\n        last.put(c, right);\n        best = Math.max(best, right - left + 1);\n    }\n    return best;\n}",
     "traps": ["Never move left backward.", "Substring means contiguous characters.", "Ask whether input can contain Unicode beyond char range."],
@@ -46,6 +48,7 @@
     "time": "30 min",
     "statement": "Search for target in an ascending array rotated at an unknown pivot. Return its index, or -1 if absent. All values are distinct.",
     "pattern": "Binary search on the sorted half",
+    "parentPattern": "Binary Search",
     "complexity": { "time": "O(log n)", "space": "O(1)" },
     "solution": "public int search(int[] nums, int target) {\n    int left = 0, right = nums.length - 1;\n    while (left <= right) {\n        int mid = left + (right - left) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[left] <= nums[mid]) {\n            if (nums[left] <= target && target < nums[mid]) right = mid - 1;\n            else left = mid + 1;\n        } else {\n            if (nums[mid] < target && target <= nums[right]) left = mid + 1;\n            else right = mid - 1;\n        }\n    }\n    return -1;\n}",
     "traps": ["Boundary comparisons must be consistent.", "Duplicates change the strategy.", "Use overflow-safe midpoint calculation."],
@@ -86,7 +89,7 @@
     "statement": "Implement a first-in-first-out queue using only two stacks. Support push, pop, peek, and empty operations.",
     "pattern": "Amortized lazy transfer",
     "complexity": { "time": "O(1) amortized", "space": "O(n)" },
-    "solution": "class MyQueue {\n    private final Deque<Integer> in = new ArrayDeque<>();\n    private final Deque<Integer> out = new ArrayDeque<>();\n\n    public void push(int x) { in.push(x); }\n    public int pop() { move(); return out.pop(); }\n    public int peek() { move(); return out.peek(); }\n    public boolean empty() { return in.isEmpty() && out.isEmpty(); }\n\n    private void move() {\n        if (out.isEmpty()) while (!in.isEmpty()) out.push(in.pop());\n    }\n}",
+    "solution": "class MyQueue {\n    private final Deque<Integer> in = new ArrayDeque<>();\n    private final Deque<Integer> out = new ArrayDeque<>();\n\n    public void push(int x) {\n        in.push(x);\n    }\n\n    public int pop() {\n        move();\n        return out.pop();\n    }\n\n    public int peek() {\n        move();\n        return out.peek();\n    }\n\n    public boolean empty() {\n        return in.isEmpty() && out.isEmpty();\n    }\n\n    private void move() {\n        if (out.isEmpty()) {\n            while (!in.isEmpty()) {\n                out.push(in.pop());\n            }\n        }\n    }\n}",
     "traps": ["Transfer only when the output stack is empty.", "State whether invalid pop is possible.", "Explain amortized analysis clearly."],
     "revision": "The output stack holds queue order; refill it lazily."
   },
@@ -112,7 +115,7 @@
     "statement": "Given a grid of water and land cells, count the number of connected land components. Cells connect horizontally and vertically.",
     "pattern": "Grid DFS flood fill",
     "complexity": { "time": "O(rows · cols)", "space": "O(rows · cols)" },
-    "solution": "public int numIslands(char[][] grid) {\n    int count = 0;\n    for (int r = 0; r < grid.length; r++) {\n        for (int c = 0; c < grid[0].length; c++) {\n            if (grid[r][c] == '1') { count++; sink(grid, r, c); }\n        }\n    }\n    return count;\n}\nprivate void sink(char[][] g, int r, int c) {\n    if (r < 0 || c < 0 || r == g.length || c == g[0].length || g[r][c] != '1') return;\n    g[r][c] = '0';\n    sink(g, r + 1, c); sink(g, r - 1, c);\n    sink(g, r, c + 1); sink(g, r, c - 1);\n}",
+    "solution": "public int numIslands(char[][] grid) {\n    int count = 0;\n\n    for (int r = 0; r < grid.length; r++) {\n        for (int c = 0; c < grid[0].length; c++) {\n            if (grid[r][c] == '1') {\n                count++;\n                sink(grid, r, c);\n            }\n        }\n    }\n    return count;\n}\n\nprivate void sink(char[][] grid, int row, int col) {\n    if (row < 0 || col < 0 || row == grid.length\n            || col == grid[0].length || grid[row][col] != '1') {\n        return;\n    }\n\n    grid[row][col] = '0';\n    sink(grid, row + 1, col);\n    sink(grid, row - 1, col);\n    sink(grid, row, col + 1);\n    sink(grid, row, col - 1);\n}",
     "traps": ["Mark visited before recursing.", "Clarify whether diagonal cells connect.", "Deep grids may require iterative DFS/BFS."],
     "revision": "Every unvisited land cell starts one component; flood-fill it once."
   },
@@ -206,5 +209,138 @@
     "solution": "POST /links { \"url\": \"https://example.com/long\" }\n→ 201 { \"code\": \"aZ91kL\" }\n\nGET /aZ91kL\n→ 302 Location: https://example.com/long\n\nCore record:\ncode -> { destination, createdAt, expiresAt, ownerId }",
     "traps": ["Resolve code collisions explicitly.", "Discuss abuse prevention and unsafe destinations.", "Choose 301 vs 302 based on analytics and caching needs."],
     "revision": "Start with scale estimates, then optimize the dominant redirect read path."
+  },
+  {
+    "id": "best-time-stock", "topic": "Arrays", "title": "Best Time to Buy and Sell Stock", "difficulty": "Easy", "time": "20 min",
+    "statement": "Given daily stock prices, return the maximum profit from one buy followed by one sell.", "pattern": "Track the minimum seen so far", "parentPattern": "Greedy scan",
+    "complexity": { "time": "O(n)", "space": "O(1)" },
+    "solution": "public int maxProfit(int[] prices) {\n    int min = Integer.MAX_VALUE, best = 0;\n    for (int price : prices) {\n        min = Math.min(min, price);\n        best = Math.max(best, price - min);\n    }\n    return best;\n}",
+    "traps": ["The buy must happen before the sell.", "Return zero when no profit exists."], "revision": "Every price is a possible sell; pair it with the cheapest earlier buy."
+  },
+  {
+    "id": "maximum-subarray", "topic": "Arrays", "title": "Maximum Subarray", "difficulty": "Medium", "time": "25 min",
+    "statement": "Find the contiguous subarray with the largest sum and return that sum.", "pattern": "Kadane's algorithm", "patternType": "core",
+    "complexity": { "time": "O(n)", "space": "O(1)" },
+    "solution": "public int maxSubArray(int[] nums) {\n    int current = nums[0], best = nums[0];\n    for (int i = 1; i < nums.length; i++) {\n        current = Math.max(nums[i], current + nums[i]);\n        best = Math.max(best, current);\n    }\n    return best;\n}",
+    "traps": ["Do not initialize the answer to zero when all values may be negative."], "revision": "At each index, either extend the current subarray or start fresh."
+  },
+  {
+    "id": "contains-duplicate", "topic": "Arrays", "title": "Contains Duplicate", "difficulty": "Easy", "time": "10 min",
+    "statement": "Return true if any value appears at least twice in the array.", "pattern": "Hash set membership", "parentPattern": "Hash map",
+    "complexity": { "time": "O(n)", "space": "O(n)" },
+    "solution": "public boolean containsDuplicate(int[] nums) {\n    Set<Integer> seen = new HashSet<>();\n    for (int num : nums) if (!seen.add(num)) return true;\n    return false;\n}",
+    "traps": ["Sorting changes the input and costs O(n log n)."], "revision": "Set.add returns false when the value already exists."
+  },
+  {
+    "id": "product-except-self", "topic": "Arrays", "title": "Product of Array Except Self", "difficulty": "Medium", "time": "30 min",
+    "statement": "Return an array where each position contains the product of every input value except itself, without division.", "pattern": "Prefix and suffix products", "patternType": "core",
+    "complexity": { "time": "O(n)", "space": "O(1) extra" },
+    "solution": "public int[] productExceptSelf(int[] nums) {\n    int[] output = new int[nums.length];\n    int prefix = 1;\n\n    for (int i = 0; i < nums.length; i++) {\n        output[i] = prefix;\n        prefix *= nums[i];\n    }\n\n    int suffix = 1;\n    for (int i = nums.length - 1; i >= 0; i--) {\n        output[i] *= suffix;\n        suffix *= nums[i];\n    }\n    return output;\n}",
+    "traps": ["Zeros make division-based solutions fail.", "The output array usually does not count as extra space."], "revision": "Answer at i equals product left of i times product right of i."
+  },
+  {
+    "id": "three-sum", "topic": "Arrays", "title": "3Sum", "difficulty": "Medium", "time": "35 min",
+    "statement": "Return all unique triplets whose values sum to zero.", "pattern": "Sort plus two pointers", "parentPattern": "Two pointers",
+    "complexity": { "time": "O(n²)", "space": "O(1) extra" },
+    "solution": "public List<List<Integer>> threeSum(int[] nums) {\n    Arrays.sort(nums);\n    List<List<Integer>> result = new ArrayList<>();\n\n    for (int i = 0; i < nums.length - 2; i++) {\n        if (i > 0 && nums[i] == nums[i - 1]) {\n            continue;\n        }\n\n        int left = i + 1;\n        int right = nums.length - 1;\n\n        while (left < right) {\n            int sum = nums[i] + nums[left] + nums[right];\n\n            if (sum < 0) {\n                left++;\n            } else if (sum > 0) {\n                right--;\n            } else {\n                result.add(List.of(nums[i], nums[left], nums[right]));\n                left++;\n                right--;\n\n                while (left < right && nums[left] == nums[left - 1]) {\n                    left++;\n                }\n            }\n        }\n    }\n    return result;\n}",
+    "traps": ["Skip duplicates at both the anchor and pointer levels."], "revision": "Fix one number, then solve two-sum on the sorted remainder."
+  },
+  {
+    "id": "longest-consecutive", "topic": "Arrays", "title": "Longest Consecutive Sequence", "difficulty": "Medium", "time": "30 min",
+    "statement": "Find the length of the longest consecutive-value sequence in an unsorted array.", "pattern": "Start sequences from their boundary", "parentPattern": "Hash set",
+    "complexity": { "time": "O(n)", "space": "O(n)" },
+    "solution": "public int longestConsecutive(int[] nums) {\n    Set<Integer> values = new HashSet<>();\n    for (int num : nums) {\n        values.add(num);\n    }\n\n    int best = 0;\n    for (int num : values) {\n        if (!values.contains(num - 1)) {\n            int current = num;\n            while (values.contains(current)) {\n                current++;\n            }\n            best = Math.max(best, current - num);\n        }\n    }\n    return best;\n}",
+    "traps": ["Only expand from values with no predecessor."], "revision": "A sequence is counted once, from its smallest value."
+  },
+  {
+    "id": "container-most-water", "topic": "Arrays", "title": "Container With Most Water", "difficulty": "Medium", "time": "25 min",
+    "statement": "Choose two vertical lines that hold the maximum amount of water.", "pattern": "Converging two pointers", "parentPattern": "Two pointers",
+    "complexity": { "time": "O(n)", "space": "O(1)" },
+    "solution": "public int maxArea(int[] height) {\n    int left = 0;\n    int right = height.length - 1;\n    int best = 0;\n\n    while (left < right) {\n        int width = right - left;\n        int area = Math.min(height[left], height[right]) * width;\n        best = Math.max(best, area);\n\n        if (height[left] < height[right]) {\n            left++;\n        } else {\n            right--;\n        }\n    }\n    return best;\n}",
+    "traps": ["Move the shorter wall; moving the taller one cannot improve the limiting height."], "revision": "Trade width only for a chance at a taller limiting wall."
+  },
+  {
+    "id": "trapping-rain-water", "topic": "Arrays", "title": "Trapping Rain Water", "difficulty": "Hard", "time": "40 min",
+    "statement": "Given bar heights, compute how much rain water is trapped.", "pattern": "Two pointers with running maxima", "parentPattern": "Two pointers",
+    "complexity": { "time": "O(n)", "space": "O(1)" },
+    "solution": "public int trap(int[] height) {\n    int left = 0;\n    int right = height.length - 1;\n    int leftMax = 0;\n    int rightMax = 0;\n    int water = 0;\n\n    while (left < right) {\n        if (height[left] <= height[right]) {\n            leftMax = Math.max(leftMax, height[left]);\n            water += leftMax - height[left];\n            left++;\n        } else {\n            rightMax = Math.max(rightMax, height[right]);\n            water += rightMax - height[right];\n            right--;\n        }\n    }\n    return water;\n}",
+    "traps": ["Water depends on the smaller of the left and right boundaries."], "revision": "Process the side whose opposite boundary is already high enough."
+  },
+  {
+    "id": "merge-intervals", "topic": "Arrays", "title": "Merge Intervals", "difficulty": "Medium", "time": "30 min",
+    "statement": "Merge all overlapping intervals.", "pattern": "Sort then sweep intervals", "patternType": "core",
+    "complexity": { "time": "O(n log n)", "space": "O(n)" },
+    "solution": "public int[][] merge(int[][] intervals) {\n    Arrays.sort(intervals, Comparator.comparingInt(interval -> interval[0]));\n    List<int[]> merged = new ArrayList<>();\n\n    for (int[] current : intervals) {\n        if (merged.isEmpty()\n                || merged.get(merged.size() - 1)[1] < current[0]) {\n            merged.add(current);\n        } else {\n            int[] previous = merged.get(merged.size() - 1);\n            previous[1] = Math.max(previous[1], current[1]);\n        }\n    }\n    return merged.toArray(new int[0][]);\n}",
+    "traps": ["Sort by start time first.", "Clarify whether touching intervals overlap."], "revision": "After sorting, only compare with the last merged interval."
+  },
+  {
+    "id": "insert-interval", "topic": "Arrays", "title": "Insert Interval", "difficulty": "Medium", "time": "30 min",
+    "statement": "Insert a new interval into sorted non-overlapping intervals and merge where necessary.", "pattern": "Three-phase interval scan", "parentPattern": "Merge Intervals",
+    "complexity": { "time": "O(n)", "space": "O(n)" },
+    "solution": "public int[][] insert(int[][] intervals, int[] newInterval) {\n    List<int[]> result = new ArrayList<>();\n    int index = 0;\n\n    while (index < intervals.length\n            && intervals[index][1] < newInterval[0]) {\n        result.add(intervals[index]);\n        index++;\n    }\n\n    while (index < intervals.length\n            && intervals[index][0] <= newInterval[1]) {\n        newInterval[0] = Math.min(newInterval[0], intervals[index][0]);\n        newInterval[1] = Math.max(newInterval[1], intervals[index][1]);\n        index++;\n    }\n    result.add(newInterval);\n\n    while (index < intervals.length) {\n        result.add(intervals[index]);\n        index++;\n    }\n    return result.toArray(new int[0][]);\n}",
+    "traps": ["Keep before, overlapping, and after phases separate."], "revision": "Copy left intervals, merge overlap, then copy right intervals."
+  },
+  {
+    "id": "valid-anagram", "topic": "Strings", "title": "Valid Anagram", "difficulty": "Easy", "time": "15 min",
+    "statement": "Determine whether two strings contain exactly the same characters with the same frequencies.", "pattern": "Character frequency counting", "parentPattern": "Frequency map",
+    "complexity": { "time": "O(n)", "space": "O(k)" },
+    "solution": "public boolean isAnagram(String s, String t) {\n    if (s.length() != t.length()) {\n        return false;\n    }\n\n    int[] counts = new int[26];\n    for (int i = 0; i < s.length(); i++) {\n        counts[s.charAt(i) - 'a']++;\n        counts[t.charAt(i) - 'a']--;\n    }\n\n    for (int count : counts) {\n        if (count != 0) {\n            return false;\n        }\n    }\n    return true;\n}",
+    "traps": ["Confirm the character set and case-sensitivity."], "revision": "Equal strings by frequency finish with every count at zero."
+  },
+  {
+    "id": "character-replacement", "topic": "Strings", "title": "Longest Repeating Character Replacement", "difficulty": "Medium", "time": "30 min",
+    "statement": "Find the longest substring that can become one repeated character after at most k replacements.", "pattern": "Sliding window with dominant frequency", "parentPattern": "Sliding window",
+    "complexity": { "time": "O(n)", "space": "O(k)" },
+    "solution": "public int characterReplacement(String s, int k) {\n    int[] counts = new int[26];\n    int left = 0;\n    int maxFrequency = 0;\n    int best = 0;\n\n    for (int right = 0; right < s.length(); right++) {\n        int rightIndex = s.charAt(right) - 'A';\n        counts[rightIndex]++;\n        maxFrequency = Math.max(maxFrequency, counts[rightIndex]);\n\n        while (right - left + 1 - maxFrequency > k) {\n            counts[s.charAt(left) - 'A']--;\n            left++;\n        }\n        best = Math.max(best, right - left + 1);\n    }\n    return best;\n}",
+    "traps": ["The cached maximum frequency does not need to decrease."], "revision": "Window size minus dominant frequency is the replacement cost."
+  },
+  {
+    "id": "minimum-window-substring", "topic": "Strings", "title": "Minimum Window Substring", "difficulty": "Hard", "time": "45 min",
+    "statement": "Return the smallest substring of s containing every character of t with required multiplicity.", "pattern": "Expand then contract sliding window", "patternType": "core",
+    "complexity": { "time": "O(n)", "space": "O(k)" },
+    "solution": "public String minWindow(String s, String t) {\n    if (s.length() < t.length()) {\n        return \"\";\n    }\n\n    Map<Character, Integer> need = new HashMap<>();\n    for (char character : t.toCharArray()) {\n        need.put(character, need.getOrDefault(character, 0) + 1);\n    }\n\n    Map<Character, Integer> window = new HashMap<>();\n    int required = need.size();\n    int formed = 0;\n    int left = 0;\n    int minLength = Integer.MAX_VALUE;\n    int start = 0;\n\n    for (int right = 0; right < s.length(); right++) {\n        char character = s.charAt(right);\n        window.put(\n                character,\n                window.getOrDefault(character, 0) + 1\n        );\n\n        if (need.containsKey(character)\n                && window.get(character).intValue()\n                == need.get(character).intValue()) {\n            formed++;\n        }\n\n        while (formed == required) {\n            int windowLength = right - left + 1;\n            if (windowLength < minLength) {\n                minLength = windowLength;\n                start = left;\n            }\n\n            char leftCharacter = s.charAt(left);\n            window.put(leftCharacter, window.get(leftCharacter) - 1);\n\n            if (need.containsKey(leftCharacter)\n                    && window.get(leftCharacter) < need.get(leftCharacter)) {\n                formed--;\n            }\n            left++;\n        }\n    }\n\n    return minLength == Integer.MAX_VALUE\n            ? \"\"\n            : s.substring(start, start + minLength);\n}",
+    "traps": ["Multiplicity matters, not just character presence."], "revision": "Expand until valid, then contract while validity remains."
+  },
+  {
+    "id": "permutation-in-string", "topic": "Strings", "title": "Permutation in String", "difficulty": "Medium", "time": "30 min",
+    "statement": "Return whether one string's permutation appears as a substring of another.", "pattern": "Fixed-size frequency window", "parentPattern": "Sliding window",
+    "complexity": { "time": "O(n)", "space": "O(k)" },
+    "solution": "public boolean checkInclusion(String pattern, String text) {\n    if (pattern.length() > text.length()) {\n        return false;\n    }\n\n    int[] counts = new int[26];\n    for (char character : pattern.toCharArray()) {\n        counts[character - 'a']++;\n    }\n\n    for (int right = 0; right < text.length(); right++) {\n        counts[text.charAt(right) - 'a']--;\n\n        if (right >= pattern.length()) {\n            int left = right - pattern.length();\n            counts[text.charAt(left) - 'a']++;\n        }\n\n        if (right >= pattern.length() - 1\n                && Arrays.stream(counts).allMatch(count -> count == 0)) {\n            return true;\n        }\n    }\n    return false;\n}",
+    "traps": ["The window length must always equal the first string's length."], "revision": "A permutation has the same frequency vector in a fixed-size window."
+  },
+  {
+    "id": "binary-search", "topic": "Binary Search", "title": "Binary Search", "difficulty": "Easy", "time": "15 min",
+    "statement": "Find a target in a sorted array and return its index, or -1 when absent.", "pattern": "Classic binary search", "patternType": "core",
+    "complexity": { "time": "O(log n)", "space": "O(1)" },
+    "solution": "public int search(int[] nums, int target) {\n    int left = 0;\n    int right = nums.length - 1;\n\n    while (left <= right) {\n        int middle = left + (right - left) / 2;\n\n        if (nums[middle] == target) {\n            return middle;\n        }\n        if (nums[middle] < target) {\n            left = middle + 1;\n        } else {\n            right = middle - 1;\n        }\n    }\n    return -1;\n}",
+    "traps": ["Choose one boundary convention and keep every update consistent."], "revision": "Maintain a search interval that can still contain the answer."
+  },
+  {
+    "id": "search-insert-position", "topic": "Binary Search", "title": "Search Insert Position", "difficulty": "Easy", "time": "20 min",
+    "statement": "Return the index of target or where it should be inserted to preserve sorted order.", "pattern": "Lower-bound binary search", "parentPattern": "Binary Search",
+    "complexity": { "time": "O(log n)", "space": "O(1)" },
+    "solution": "public int searchInsert(int[] nums, int target) {\n    int left = 0;\n    int right = nums.length;\n\n    while (left < right) {\n        int middle = left + (right - left) / 2;\n\n        if (nums[middle] < target) {\n            left = middle + 1;\n        } else {\n            right = middle;\n        }\n    }\n    return left;\n}",
+    "traps": ["Use a half-open interval so insertion at the end is natural."], "revision": "Find the first position whose value is not less than target."
+  },
+  {
+    "id": "first-occurrence", "topic": "Binary Search", "title": "First Occurrence", "difficulty": "Medium", "time": "25 min",
+    "statement": "Return the first index of target in a sorted array containing duplicates.", "pattern": "Left-biased binary search", "parentPattern": "Binary Search",
+    "complexity": { "time": "O(log n)", "space": "O(1)" },
+    "solution": "public int firstOccurrence(int[] nums, int target) {\n    int left = 0;\n    int right = nums.length - 1;\n    int answer = -1;\n\n    while (left <= right) {\n        int middle = left + (right - left) / 2;\n\n        if (nums[middle] >= target) {\n            if (nums[middle] == target) {\n                answer = middle;\n            }\n            right = middle - 1;\n        } else {\n            left = middle + 1;\n        }\n    }\n    return answer;\n}",
+    "traps": ["Finding target once is not enough; continue left."], "revision": "Record a match, then keep searching the left half."
+  },
+  {
+    "id": "last-occurrence", "topic": "Binary Search", "title": "Last Occurrence", "difficulty": "Medium", "time": "25 min",
+    "statement": "Return the last index of target in a sorted array containing duplicates.", "pattern": "Right-biased binary search", "parentPattern": "Binary Search",
+    "complexity": { "time": "O(log n)", "space": "O(1)" },
+    "solution": "public int lastOccurrence(int[] nums, int target) {\n    int left = 0;\n    int right = nums.length - 1;\n    int answer = -1;\n\n    while (left <= right) {\n        int middle = left + (right - left) / 2;\n\n        if (nums[middle] <= target) {\n            if (nums[middle] == target) {\n                answer = middle;\n            }\n            left = middle + 1;\n        } else {\n            right = middle - 1;\n        }\n    }\n    return answer;\n}",
+    "traps": ["Finding target once is not enough; continue right."], "revision": "Record a match, then keep searching the right half."
+  },
+  {
+    "id": "find-min-rotated", "topic": "Binary Search", "title": "Find Minimum in Rotated Sorted Array", "difficulty": "Medium", "time": "25 min",
+    "statement": "Return the minimum value in a rotated sorted array with distinct values.", "pattern": "Compare midpoint with right boundary", "parentPattern": "Binary Search",
+    "complexity": { "time": "O(log n)", "space": "O(1)" },
+    "solution": "public int findMin(int[] nums) {\n    int left = 0;\n    int right = nums.length - 1;\n\n    while (left < right) {\n        int middle = left + (right - left) / 2;\n\n        if (nums[middle] > nums[right]) {\n            left = middle + 1;\n        } else {\n            right = middle;\n        }\n    }\n    return nums[left];\n}",
+    "traps": ["Keep mid when it may be the minimum.", "Duplicates require a modified strategy."], "revision": "The right boundary reveals which side contains the rotation point."
   }
 ]

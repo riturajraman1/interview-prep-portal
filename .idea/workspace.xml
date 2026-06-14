@@ -5,11 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="919ae693-35c1-493e-b8ff-2c813030ec50" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/data/dsa.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/dsa.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/dsa.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/app.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,7 +17,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="22" />
+    <option name="cachedIndexableFilesCount" value="29" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -35,23 +35,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2046944964215787" />
-      <entry key="MS500" value="2.56128060320159" />
-      <entry key="S2" value="9.139552107859776" />
-      <entry key="S5" value="22.21049872981958" />
-      <entry key="S10" value="36.56351213672461" />
-      <entry key="S30" value="56.23641871167433" />
-      <entry key="S60" value="66.134499634184" />
-      <entry key="M2" value="83.21284629186867" />
-      <entry key="M5" value="119.90113237374428" />
-      <entry key="M10" value="146.92089144873609" />
-      <entry key="M15" value="159.57144777024368" />
-      <entry key="M30" value="175.31464253614848" />
-      <entry key="H1" value="184.86508613240875" />
-      <entry key="H2" value="190.2049015150428" />
-      <entry key="H4" value="193.04119483246913" />
-      <entry key="D1" value="195.49795400926936" />
-      <entry key="W1" value="195.9280553710997" />
+      <entry key="MS100" value="1.3305871984065887" />
+      <entry key="MS500" value="3.249222535801888" />
+      <entry key="S2" value="5.196319917425268" />
+      <entry key="S5" value="7.374920492408808" />
+      <entry key="S10" value="8.836327432742612" />
+      <entry key="S30" value="10.18148070396269" />
+      <entry key="S60" value="10.577130277248537" />
+      <entry key="M2" value="10.785213051803249" />
+      <entry key="M5" value="11.743591582693503" />
+      <entry key="M10" value="25.867789399217116" />
+      <entry key="M15" value="50.394148886935476" />
+      <entry key="M30" value="123.52359324366581" />
+      <entry key="H1" value="265.15927185584957" />
+      <entry key="H2" value="498.23401056774287" />
+      <entry key="H4" value="741.2553806783958" />
+      <entry key="D1" value="1073.138158728242" />
+      <entry key="W1" value="1147.0893390009849" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -73,58 +73,58 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.1583529381806255" />
-      <entry key="MS500" value="2.543564975204406" />
-      <entry key="S2" value="9.124557710183659" />
-      <entry key="S5" value="22.196014849853025" />
-      <entry key="S10" value="36.55151838877617" />
-      <entry key="S30" value="56.23021091029169" />
-      <entry key="S60" value="66.1307996745931" />
-      <entry key="M2" value="83.21035403063148" />
-      <entry key="M5" value="119.8994297136049" />
-      <entry key="M10" value="146.91973128900221" />
-      <entry key="M15" value="159.57056500279447" />
-      <entry key="M30" value="175.3141249810562" />
-      <entry key="H1" value="184.86480169735233" />
-      <entry key="H2" value="190.20475168095342" />
-      <entry key="H4" value="193.04111782762152" />
-      <entry key="D1" value="195.49794086768617" />
-      <entry key="W1" value="195.92805348595948" />
+      <entry key="MS100" value="1.2872601312191398" />
+      <entry key="MS500" value="3.229180368067788" />
+      <entry key="S2" value="5.188535873177143" />
+      <entry key="S5" value="7.370629572926563" />
+      <entry key="S10" value="8.833789215410352" />
+      <entry key="S30" value="10.180514231257447" />
+      <entry key="S60" value="10.57662933757261" />
+      <entry key="M2" value="10.78495792663753" />
+      <entry key="M5" value="11.74348033457752" />
+      <entry key="M10" value="25.867663615603345" />
+      <entry key="M15" value="50.39398267218085" />
+      <entry key="M30" value="123.52337804218578" />
+      <entry key="H1" value="265.159001188277" />
+      <entry key="H2" value="498.2337205557393" />
+      <entry key="H4" value="741.2551507410623" />
+      <entry key="D1" value="1073.1381005591375" />
+      <entry key="W1" value="1147.0893300519172" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 4,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3F5AfC5qXkIhNJyyIRHZJimBbvq" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "JavaScript Debug.index.html.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_interpreter_path": "/Users/riturajraman/Library/Application Support/JetBrains/IntelliJIdea2026.1/node/versions/24.16.0/bin/node",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JavaScript Debug.index.html.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_interpreter_path&quot;: &quot;/Users/riturajraman/Library/Application Support/JetBrains/IntelliJIdea2026.1/node/versions/24.16.0/bin/node&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="index.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63342/interview-prep-portal/index.html" useBuiltInWebServerPort="true">
       <method v="2" />
@@ -150,7 +150,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1781354658129</updated>
-      <workItem from="1781354659186" duration="1425000" />
+      <workItem from="1781354659186" duration="3172000" />
+      <workItem from="1781368046104" duration="2469000" />
     </task>
     <servers />
   </component>
